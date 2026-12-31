@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Party Atlas — political parties of the 20 largest economies</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <strong>Party Atlas</strong>
+      <span>The 20 largest economies, by nominal GDP</span>
+    </div>
+    <input id="search" type="search" placeholder="Find a country or party…" aria-label="Find a country or party">
+  </header>
+  <nav id="rail" class="rail" aria-label="Countries"></nav>
+
+  <main id="stage" tabindex="-1">
+    <section class="hero">
+      <button id="prev" class="arrow" aria-label="Previous country">‹</button>
+      <div class="hero-body">
+        <img id="flag" alt="" width="120" height="90">
+        <div>
+          <p id="rank" class="eyebrow"></p>
+          <h1 id="name"></h1>
+          <p id="summary" class="summary"></p>
+          <dl class="facts">
+            <div><dt>System</dt><dd id="system"></dd></div>
+            <div><dt>Leadership</dt><dd id="head"></dd></div>
+          </dl>
+        </div>
+      </div>
+      <button id="next" class="arrow" aria-label="Next country">›</button>
+    </section>
+
+    <section class="chamber" aria-labelledby="chamber-name">
+      <h2 id="chamber-name"></h2>
+      <p id="seat-note" class="muted"></p>
+      <div id="hemicycle"></div>
+      <p id="readout" class="readout" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="parties-title">
+      <div class="section-head">
+        <h2 id="parties-title">Parties</h2>
+        <div id="filters" class="chips" role="group" aria-label="Filter parties"></div>
+      </div>
+      <p id="notice" class="notice" hidden></p>
+      <div id="cards" class="cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Snapshot as of <span id="as-of"></span>. Ranking: <span id="gdp-source"></span>. Left–right placement is an editorial judgement. Use ← → to move between countries.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
