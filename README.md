@@ -2,6 +2,8 @@
 
 An interactive map of the political parties in the 20 largest economies (IMF WEO April 2026, nominal GDP).
 
+Once GitHub Pages is enabled, visit [Party Atlas](https://nbustos.github.io/party-atlas/).
+
 ## Run
 
 Open `index.html` in a browser; no build step. Or serve it: `python3 -m http.server`.
