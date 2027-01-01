@@ -72,6 +72,13 @@ main { max-width: 1180px; margin: auto; padding: 0 clamp(16px, 3vw, 32px); outli
 .note + .lean, .leader + .lean, .ideology + .lean { margin-top: auto; }
 .lean i { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--panel); border: 3px solid var(--ink); transform: translate(-50%, -50%); }
 .lean-label { font-size: 11px; text-align: center; }
+.background { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; font-size: 13px; }
+.background summary { color: var(--accent); cursor: pointer; font-weight: 700; }
+.background summary:focus-visible, .website-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.background .history, .background .website-unavailable { margin: 10px 0 0; color: var(--muted); }
+.website-links { list-style: none; margin: 10px 0 0; padding: 0; }
+.website-links li + li { margin-top: 5px; }
+.website-links a { color: var(--accent); overflow-wrap: anywhere; }
 .notice { background: var(--panel); border: 1px dashed var(--line); border-radius: 14px; padding: 24px; font-size: 17px; }
 footer { max-width: 1180px; margin: 40px auto; padding: 0 32px; color: var(--muted); font-size: 13px; }
 

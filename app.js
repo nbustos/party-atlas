@@ -121,6 +121,26 @@
       scale.append(dot);
       box.append(scale, el("p", "lean-label", words));
     }
+    const [history, websites = []] = window.PARTY_DETAILS[country.code]?.[party.short] || [];
+    const background = el("details", "background");
+    background.append(el("summary", "", "History & websites"));
+    background.append(el("p", "history", history || "Historical background is not available for this entry."));
+    if (websites.length) {
+      const links = el("ul", "website-links");
+      for (const [name, url] of websites) {
+        const item = el("li");
+        const link = el("a", "", `${name} website ↗`);
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.append(link);
+        links.append(item);
+      }
+      background.append(links);
+    } else {
+      background.append(el("p", "website-unavailable", "No organisation website is listed for this entry."));
+    }
+    box.append(background);
     box.addEventListener("pointerenter", () => party.seats > 0 && highlight(party, country));
     box.addEventListener("pointerleave", () => highlight(null, country));
     return box;
